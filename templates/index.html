@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduResult - Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #B3EBF2 0%, #E0F7FA 100%);
+            min-height: 100vh;
+        }
+        .pastel-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid #ffffff;
+        }
+        .btn-pastel {
+            background-color: #00838F; /* A deeper teal version for readability */
+            transition: all 0.3s ease;
+        }
+        .btn-pastel:hover {
+            background-color: #006064;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <nav class="flex items-center justify-between px-8 py-6">
+        <div class="flex items-center gap-2">
+            <div class="bg-white p-2 rounded-xl shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#00838F" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span class="text-2xl font-extrabold tracking-tight text-slate-800">EduResult</span>
+        </div>
+        <a href="{{ url_for('login') }}" class="px-6 py-2 bg-white text-slate-700 font-bold rounded-full shadow-sm hover:shadow-md transition-all">Admin Portal</a>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center px-4">
+        <div class="pastel-card w-full max-w-md p-10 rounded-[2.5rem] shadow-xl">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl font-extrabold text-slate-800">Check Results</h1>
+                <p class="text-slate-500 mt-2 font-medium">Enter your credentials below</p>
+            </div>
+
+            <form action="/view_result" method="POST" class="space-y-6">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 ml-1">Roll Number</label>
+                    <input type="text" name="roll" class="w-full px-5 py-4 bg-white border border-slate-100 rounded-2xl focus:ring-4 focus:ring-[#B3EBF2] outline-none transition-all shadow-sm" placeholder="e.g. 2024CS101" required>
+                </div>
+                <button type="submit" class="w-full btn-pastel text-white font-bold py-4 rounded-2xl shadow-lg shadow-cyan-900/10">
+                    Search Result
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="py-8 text-center text-slate-500 text-sm font-medium">
+        &copy; 2025 EduResult | Student Result System
+    </footer>
+</body>
+</html>

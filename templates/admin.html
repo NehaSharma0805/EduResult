@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | EduResult</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F0F9FB; }
+        .sidebar-pastel { background-color: #B3EBF2; }
+        .nav-item:hover { background-color: rgba(255,255,255,0.4); }
+        .nav-active { background-color: white; color: #00838F; font-weight: 700; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <aside class="w-72 sidebar-pastel hidden md:flex flex-col shadow-inner">
+        <div class="p-8 flex items-center gap-3">
+            <div class="bg-white p-1.5 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#00838F" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span class="text-xl font-extrabold text-slate-800">EduResult</span>
+        </div>
+
+        <nav class="mt-8 flex-grow px-4 space-y-2">
+            <a href="/admin" class="nav-active flex items-center gap-3 px-5 py-3 rounded-2xl shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                Dashboard
+            </a>
+            <a href="/add_student" class="nav-item flex items-center gap-3 px-5 py-3 rounded-2xl text-slate-700 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                Add Student
+            </a>
+            <a href="/add_result" class="nav-item flex items-center gap-3 px-5 py-3 rounded-2xl text-slate-700 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                Add Marks
+            </a>
+        </nav>
+
+        <div class="p-8">
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 text-slate-600 font-bold hover:text-red-500 transition-all">
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-grow p-8 md:p-12">
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+            <div>
+                <h1 class="text-4xl font-black text-slate-800 tracking-tight">Admin Dashboard</h1>
+                <p class="text-slate-500 font-medium">Monitoring {{ students|length }} active students</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="/add_student" class="px-6 py-3 bg-white border-2 border-[#B3EBF2] text-slate-700 font-bold rounded-2xl hover:bg-[#B3EBF2] transition-all">Add Student</a>
+                <a href="/add_result" class="px-6 py-3 bg-[#00838F] text-white font-bold rounded-2xl shadow-lg shadow-cyan-900/20 hover:bg-[#006064] transition-all">Add Marks</a>
+            </div>
+        </header>
+
+        <div class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-[#F0F9FB] text-slate-500 text-xs font-bold uppercase tracking-widest">
+                    <tr>
+                        <th class="px-8 py-5">Roll No</th>
+                        <th class="px-8 py-5">Name</th>
+                        <th class="px-8 py-5">Branch</th>
+                        <th class="px-8 py-5 text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50">
+                    {% for s in students %}
+                    <tr class="hover:bg-[#F0F9FB]/50 transition-all">
+                        <td class="px-8 py-5 font-bold text-[#00838F]">{{ s[0] }}</td>
+                        <td class="px-8 py-5 font-semibold text-slate-700">{{ s[1] }}</td>
+                        <td class="px-8 py-5 text-slate-500">{{ s[2] }}</td>
+                        <td class="px-8 py-5 text-right">
+                            <a href="/edit_student/{{ s[0] }}" class="text-[#00838F] font-bold mr-4">Edit</a>
+                            <a href="/delete_student/{{ s[0] }}" class="text-red-400 font-bold" onclick="return confirm('Delete record?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Report Card - EduResult</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #F0F9FB;
+            min-height: 100vh;
+        }
+        .marksheet-card {
+            background: white;
+            border: 1px solid #E0F7FA;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .marksheet-card { border: none; box-shadow: none; width: 100%; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center p-4 md:p-10">
+
+    <nav class="no-print w-full max-w-4xl flex items-center justify-between mb-8">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#B3EBF2] p-1.5 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#00838F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span class="text-xl font-extrabold text-slate-800">EduResult</span>
+        </div>
+        <a href="/" class="px-5 py-2 bg-white text-slate-700 font-bold rounded-xl shadow-sm border border-slate-100 hover:bg-slate-50 transition-all">
+            ← New Search
+        </a>
+    </nav>
+
+    <div class="marksheet-card w-full max-w-4xl rounded-[3rem] shadow-2xl shadow-cyan-900/5 overflow-hidden">
+        {% if student %}
+        <div class="bg-[#B3EBF2] p-8 md:p-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <span class="text-xs font-black uppercase tracking-widest text-[#00838F] bg-white/50 px-3 py-1 rounded-full">Official Marksheet</span>
+                    <h1 class="text-4xl font-black text-slate-800 tracking-tight mt-3">{{ student[1] }}</h1>
+                </div>
+                <div class="bg-white/40 backdrop-blur-md rounded-2xl p-5 border border-white/50 text-slate-800">
+                    <p class="text-sm font-bold">Roll No: <span class="font-black text-[#00838F]">{{ student[0] }}</span></p>
+                    <p class="text-sm font-bold">Branch: <span class="font-black">{{ student[2] }}</span></p>
+                    <p class="text-sm font-bold">Semester: <span class="font-black">{{ student[3] }}</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 md:p-12">
+            <h3 class="text-lg font-bold text-slate-400 uppercase tracking-widest mb-6">Subject-wise Performance</h3>
+            
+            <div class="overflow-hidden border border-slate-100 rounded-2xl">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 border-b border-slate-100">
+                        <tr>
+                            <th class="px-8 py-4 text-sm font-bold text-slate-500 uppercase">Subject</th>
+                            <th class="px-8 py-4 text-sm font-bold text-slate-500 uppercase text-center">Marks</th>
+                            <th class="px-8 py-4 text-sm font-bold text-slate-500 uppercase text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50">
+                        {% for row in results %}
+                        <tr class="hover:bg-slate-50/50 transition-all">
+                            <td class="px-8 py-5 font-bold text-slate-700">{{ row[2] }}</td>
+                            <td class="px-8 py-5 font-black text-[#00838F] text-center text-lg">{{ row[3] }}</td>
+                            <td class="px-8 py-5 text-right">
+                                {% if row[3] >= 40 %}
+                                    <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black uppercase">Pass</span>
+                                {% else %}
+                                    <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black uppercase">Fail</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 no-print">
+                <p class="text-slate-400 text-xs font-medium italic">* This is a computer-generated marksheet.</p>
+                <button onclick="window.print()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 px-8 rounded-2xl shadow-xl transition-all transform active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+                    Print / Download Marksheet
+                </button>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="p-20 text-center">
+            <div class="bg-rose-50 text-rose-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            </div>
+            <h2 class="text-3xl font-extrabold text-slate-800">No Result Found</h2>
+            <p class="text-slate-500 mt-2 mb-10 font-medium">Please check the roll number or contact the administration.</p>
+            <a href="/" class="bg-[#00838F] text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-cyan-900/10">Try Another Search</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <p class="mt-10 text-slate-400 font-bold text-sm tracking-wide">© 2025 EduResult Digital Portal</p>
+
+</body>
+</html>

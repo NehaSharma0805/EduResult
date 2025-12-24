@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - EduResult</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #F0F9FB;
+            min-height: 100vh;
+        }
+        .form-card {
+            background: white;
+            border: 1px solid #E0F7FA;
+        }
+        .input-box {
+            background-color: #F8FDFF;
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+        .input-box:focus {
+            border-color: #00838F;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(179, 235, 242, 0.4);
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <nav class="flex items-center justify-between px-8 py-5 bg-[#B3EBF2] shadow-sm">
+        <div class="flex items-center gap-2">
+            <div class="bg-white p-1.5 rounded-lg shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#00838F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span class="text-xl font-extrabold text-slate-800 tracking-tight">EduResult</span>
+        </div>
+        <a href="/admin" class="text-sm font-bold text-slate-700 hover:text-[#00838F] transition-colors flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Back to Dashboard
+        </a>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-6">
+        <div class="form-card w-full max-w-2xl p-8 md:p-12 rounded-[3rem] shadow-xl shadow-cyan-900/5">
+            <div class="mb-10 text-center md:text-left">
+                <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Register New Student</h1>
+                <p class="text-slate-500 font-medium mt-1">Fill in the details to add a student to the database</p>
+            </div>
+
+            <form action="/add_student" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8">
+                
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Roll Number</label>
+                    <input type="text" name="roll" class="w-full px-5 py-4 input-box rounded-2xl outline-none" placeholder="e.g. CS101" required>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Student Name</label>
+                    <input type="text" name="name" class="w-full px-5 py-4 input-box rounded-2xl outline-none" placeholder="Enter full name" required>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Branch</label>
+                    <input type="text" name="branch" class="w-full px-5 py-4 input-box rounded-2xl outline-none" placeholder="e.g. CSE" required>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Semester</label>
+                    <input type="number" name="semester" class="w-full px-5 py-4 input-box rounded-2xl outline-none" placeholder="e.g. 4" required>
+                </div>
+
+                <div class="md:col-span-2 pt-4">
+                    <button type="submit" class="w-full bg-[#00838F] hover:bg-[#006064] text-white font-bold py-4 rounded-2xl shadow-lg shadow-cyan-900/10 transition-all transform active:scale-[0.98]">
+                        Register Student
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

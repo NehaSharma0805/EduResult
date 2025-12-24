@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student - EduResult</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #F0F9FB;
+            min-height: 100vh;
+        }
+        .edit-card {
+            background: white;
+            border: 1px solid #E0F7FA;
+        }
+        .input-pastel {
+            background-color: #F8FDFF;
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+        .input-pastel:focus {
+            border-color: #00838F;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(179, 235, 242, 0.4);
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <nav class="flex items-center justify-between px-8 py-5 bg-[#B3EBF2] shadow-sm">
+        <div class="flex items-center gap-2">
+            <div class="bg-white p-1.5 rounded-lg shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#00838F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span class="text-xl font-extrabold text-slate-800 tracking-tight">EduResult</span>
+        </div>
+        <a href="/admin" class="text-sm font-bold text-slate-700 hover:text-[#00838F] transition-colors flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Cancel Edit
+        </a>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-6">
+        <div class="edit-card w-full max-w-lg p-8 md:p-12 rounded-[3rem] shadow-xl shadow-cyan-900/5">
+            <div class="mb-10">
+                <span class="px-4 py-1.5 bg-[#B3EBF2] text-[#00838F] rounded-full text-xs font-black uppercase tracking-widest">Editing Mode</span>
+                <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight mt-4">Edit Student Details</h1>
+                <p class="text-slate-500 font-medium mt-1">Updating records for Roll No: <span class="text-[#00838F] font-bold">{{ student[0] }}</span></p>
+            </div>
+
+            <form method="POST" class="space-y-6">
+                
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
+                    <input type="text" name="name" value="{{ student[1] }}" 
+                        class="w-full px-5 py-4 input-pastel rounded-2xl outline-none" required>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Branch</label>
+                    <input type="text" name="branch" value="{{ student[2] }}" 
+                        class="w-full px-5 py-4 input-pastel rounded-2xl outline-none" required>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Semester</label>
+                    <input type="number" name="semester" value="{{ student[3] }}" 
+                        class="w-full px-5 py-4 input-pastel rounded-2xl outline-none" required>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" class="w-full bg-[#00838F] hover:bg-[#006064] text-white font-bold py-4 rounded-2xl shadow-lg shadow-cyan-900/10 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                        </svg>
+                        Update Student Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>
